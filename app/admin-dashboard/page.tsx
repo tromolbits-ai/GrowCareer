@@ -1102,6 +1102,8 @@ export default function AdminDashboardPage() {
                     <option value="technical">Technical Skills</option>
                     <option value="communication">Communication Skills</option>
                     <option value="analytical">Analytical Skills</option>
+                    <option value="leadership">Leadership &amp; Teamwork</option>
+                    <option value="entrepreneurship">Business &amp; Entrepreneurship</option>
                   </select>
                 </label>
                 <label className="flex flex-col gap-1">

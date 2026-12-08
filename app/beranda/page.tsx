@@ -44,12 +44,53 @@ export default function BerandaPage() {
 
   return (
     <MobileShell title={`Halo, ${firstName}!`} activeNav="beranda">
+      {/* Visual Welcome Banner */}
+      <section className="bg-light-surface-container-lowest bg-dot-pattern border border-light-outline-variant rounded-xl p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center shadow-sm">
+        <div className="md:col-span-7 flex flex-col gap-gutter-sm">
+          <span className="inline-flex items-center gap-1 self-start font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 rounded-full">
+            Dasbor Karier Personal
+          </span>
+          <h2 className="font-headline text-headline-md-mobile md:text-headline-md text-light-primary">
+            Langkah Nyata Menuju Pekerjaan Pertama Anda
+          </h2>
+          <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Pantau kelengkapan profil, hasil asesmen keterampilan, lowongan
+            terkurasi tanpa pengalaman, serta pelatihan yang paling relevan dengan
+            kebutuhan industri.
+          </p>
+          <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <Link
+              href="/tes-keterampilan"
+              className="btn-gradient-primary inline-flex items-center gap-1.5 text-light-on-primary px-gutter-md py-gutter-sm rounded-md font-label text-label-sm shadow-sm"
+            >
+              <span>Mulai Tes Skill</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/cari-lowongan"
+              className="inline-flex items-center gap-1.5 border border-light-outline-variant bg-light-surface-container-low text-light-primary px-gutter-md py-gutter-sm rounded-md font-label text-label-sm hover:bg-light-primary-container transition-colors"
+            >
+              <span>Eksplor Lowongan</span>
+            </Link>
+          </div>
+        </div>
+        <div className="md:col-span-5">
+          <div className="rounded-lg overflow-hidden border border-light-surface-variant bg-light-surface">
+            <img
+              src="/images/beranda-banner.jpg"
+              alt="Ilustrasi perkembangan karier dan pencocokan kerja di Beranda GrowCareer"
+              className="w-full h-44 md:h-48 object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Top Landscape Summary Grid: Profile Completion + Last Test + BPS Trend */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
         {/* Kelengkapan Profil Card */}
         <section
           aria-labelledby="profil-progress-title"
-          className="lg:col-span-5 bg-light-primary text-light-on-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md"
+          className="lg:col-span-5 bg-gradient-to-br from-light-primary via-light-on-primary-container to-match-teal text-light-on-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm"
         >
           <div className="flex items-start justify-between gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs">
@@ -103,7 +144,7 @@ export default function BerandaPage() {
         {/* Ringkasan Hasil Tes Keterampilan Terakhir */}
         <section
           aria-labelledby="last-test-title"
-          className="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md"
+          className="card-interactive lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md"
         >
           <div className="flex items-center justify-between">
             <h2
@@ -178,7 +219,7 @@ export default function BerandaPage() {
         {/* Shortcut ke Tren Pasar Kerja BPS */}
         <Link
           href="/tren-pasar-kerja"
-          className="lg:col-span-3 bg-light-primary-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors"
+          className="card-interactive lg:col-span-3 bg-light-primary-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary"
         >
           <div className="flex items-center justify-between">
             <div className="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
@@ -230,7 +271,7 @@ export default function BerandaPage() {
               <Link
                 key={match.job.id}
                 href={`/detail-lowongan/${match.job.id}`}
-                className="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change"
+                className="card-interactive bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-md"
               >
                 <header className="flex items-start justify-between gap-gutter-sm">
                   <div className="flex items-start gap-gutter-md">

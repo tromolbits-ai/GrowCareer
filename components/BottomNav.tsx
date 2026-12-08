@@ -27,7 +27,7 @@ export function BottomNav({ active }: BottomNavProps) {
   return (
     <nav
       aria-label="Navigasi Utama Mobile"
-      className="md:hidden sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm grid grid-cols-5"
+      className="md:hidden sticky bottom-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur-md border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 shadow-[0_-4px_16px_-6px_rgba(11,28,48,0.08)]"
     >
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
@@ -37,9 +37,9 @@ export function BottomNav({ active }: BottomNavProps) {
             key={item.key}
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
-            className={`flex flex-col items-center gap-gutter-xs transition-colors duration-state-change ${
+            className={`flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-md transition-all duration-state-change ${
               isActive
-                ? 'text-light-primary'
+                ? 'bg-light-primary-container text-light-primary'
                 : 'text-light-outline hover:text-light-primary'
             }`}
           >

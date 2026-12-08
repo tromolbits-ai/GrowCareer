@@ -7,6 +7,9 @@ import {
   Calendar,
   CheckCircle2,
   ExternalLink,
+  GraduationCap,
+  Search,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { MobileShell } from '@/components/MobileShell';
@@ -19,20 +22,41 @@ export default function PelatihanPage() {
   const [activeTab, setActiveTab] = useState<'pelatihan' | 'pemerintah'>(
     'pemerintah'
   );
-  const [statusFilter, setStatusFilter] = useState<'Semua' | ProgramStatus>('Buka');
+  const [statusFilter, setStatusFilter] = useState<'Semua' | ProgramStatus>('Semua');
   const [costFilter, setCostFilter] = useState<'Semua' | ProgramCostType>('Semua');
+  const [formatFilter, setFormatFilter] = useState<'Semua' | 'Daring' | 'Luring' | 'Hybrid'>('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedProgram, setSelectedProgram] = useState<TrainingProgram | null>(
     null
   );
 
+  const tabStats = useMemo(() => {
+    const inTab = trainings.filter((item) => item.tabType === activeTab);
+    return {
+      total: inTab.length,
+      openCount: inTab.filter((item) => item.status === 'Buka').length,
+      freeCount: inTab.filter((item) => item.costType === 'Gratis').length,
+    };
+  }, [trainings, activeTab]);
+
   const filteredPrograms = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return trainings.filter((item) => {
       if (item.tabType !== activeTab) return false;
       if (statusFilter !== 'Semua' && item.status !== statusFilter) return false;
       if (costFilter !== 'Semua' && item.costType !== costFilter) return false;
+      if (formatFilter !== 'Semua' && item.format !== formatFilter) return false;
+      if (q) {
+        const matchesText =
+          item.title.toLowerCase().includes(q) ||
+          item.organizer.toLowerCase().includes(q) ||
+          item.location.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q));
+        if (!matchesText) return false;
+      }
       return true;
     });
-  }, [trainings, activeTab, statusFilter, costFilter]);
+  }, [trainings, activeTab, statusFilter, costFilter, formatFilter, searchQuery]);
 
   const handleOpenExternal = (program: TrainingProgram) => {
     showToast(`Membuka situs resmi ${program.organizer}...`, 'info');
@@ -41,42 +65,94 @@ export default function PelatihanPage() {
 
   return (
     <MobileShell title="Pelatihan & Program" activeNav="pelatihan">
+      {/* Visual Hero Banner */}
+      <section className="bg-light-surface-container-lowest bg-dot-pattern border border-light-outline-variant rounded-xl p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center shadow-sm">
+        <div className="md:col-span-7 flex flex-col gap-gutter-sm">
+          <span className="inline-flex items-center gap-1 self-start font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-0.5 rounded-full">
+            Kurasi Pelatihan Vokasi &amp; Pemerintah
+          </span>
+          <h2 className="font-headline text-headline-md-mobile md:text-headline-md text-light-primary">
+            Tutup Skill Gap dengan Program Terverifikasi
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Temukan pelatihan kompetensi terverifikasi dan program resmi pemerintah
+            untuk menutup skill gap serta meningkatkan kesiapan kerja.
+          </p>
+          <div className="flex items-center gap-gutter-sm flex-wrap pt-gutter-xs">
+            <span className="inline-flex items-center gap-1.5 bg-light-surface-container-low border border-light-outline-variant rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface">
+              <GraduationCap className="w-3.5 h-3.5 text-light-primary" aria-hidden="true" />
+              {tabStats.total} Program di Tab Ini
+            </span>
+            <span className="inline-flex items-center gap-1.5 bg-light-secondary-container text-light-on-secondary-container rounded-full px-gutter-md py-gutter-xs font-label text-label-sm">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              {tabStats.openCount} Sedang Buka • {tabStats.freeCount} Gratis
+            </span>
+          </div>
+        </div>
+        <div className="md:col-span-5">
+          <div className="rounded-lg overflow-hidden border border-light-surface-variant bg-light-surface">
+            <img
+              src="/images/training-banner.jpg"
+              alt="Ilustrasi pelatihan vokasi dan bimbingan mentor untuk pencari kerja"
+              className="w-full h-44 md:h-48 object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Landscape Filter Toolbar */}
-      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
-        <div
-          role="tablist"
-          aria-label="Kategori Pelatihan"
-          className="grid grid-cols-2 bg-light-surface-container-low p-gutter-xs rounded-md border border-light-outline-variant lg:w-96 shrink-0"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'pelatihan'}
-            onClick={() => setActiveTab('pelatihan')}
-            className={`py-gutter-sm px-gutter-md rounded-sm font-label text-label-md transition-colors ${
-              activeTab === 'pelatihan'
-                ? 'bg-light-primary text-light-on-primary'
-                : 'text-light-on-surface-variant hover:text-light-primary'
-            }`}
+      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div
+            role="tablist"
+            aria-label="Kategori Pelatihan"
+            className="grid grid-cols-2 bg-light-surface-container-low p-gutter-xs rounded-md border border-light-outline-variant lg:w-96 shrink-0"
           >
-            Pelatihan Kompetensi
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'pemerintah'}
-            onClick={() => setActiveTab('pemerintah')}
-            className={`py-gutter-sm px-gutter-md rounded-sm font-label text-label-md transition-colors ${
-              activeTab === 'pemerintah'
-                ? 'bg-light-primary text-light-on-primary'
-                : 'text-light-on-surface-variant hover:text-light-primary'
-            }`}
-          >
-            Program Pemerintah
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'pelatihan'}
+              onClick={() => setActiveTab('pelatihan')}
+              className={`py-gutter-sm px-gutter-md rounded-sm font-label text-label-md transition-colors ${
+                activeTab === 'pelatihan'
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'text-light-on-surface-variant hover:text-light-primary'
+              }`}
+            >
+              Pelatihan Kompetensi
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'pemerintah'}
+              onClick={() => setActiveTab('pemerintah')}
+              className={`py-gutter-sm px-gutter-md rounded-sm font-label text-label-md transition-colors ${
+                activeTab === 'pemerintah'
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'text-light-on-surface-variant hover:text-light-primary'
+              }`}
+            >
+              Program Pemerintah
+            </button>
+          </div>
+
+          <div className="relative flex-1 max-w-md">
+            <Search
+              className="w-4 h-4 text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari program, penyelenggara, atau skill (mis. Figma, Mikrotik)..."
+              aria-label="Cari program pelatihan"
+              className="w-full pl-9 pr-3 py-2 rounded-md border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+            />
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-gutter-md">
+        <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-surface-variant">
           <div className="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
             <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
               Status:
@@ -116,6 +192,26 @@ export default function PelatihanPage() {
               </button>
             ))}
           </div>
+
+          <div className="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+            <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+              Format:
+            </span>
+            {(['Semua', 'Daring', 'Luring', 'Hybrid'] as const).map((fmt) => (
+              <button
+                key={fmt}
+                type="button"
+                onClick={() => setFormatFilter(fmt)}
+                className={`px-gutter-md py-gutter-xs rounded-full font-label text-label-sm shrink-0 transition-colors ${
+                  formatFilter === fmt
+                    ? 'bg-light-primary text-light-on-primary'
+                    : 'bg-light-surface border border-light-outline-variant text-light-on-surface-variant'
+                }`}
+              >
+                {fmt}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -130,10 +226,12 @@ export default function PelatihanPage() {
             onClick={() => {
               setStatusFilter('Semua');
               setCostFilter('Semua');
+              setFormatFilter('Semua');
+              setSearchQuery('');
             }}
             className="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-md"
           >
-            Tampilkan Semua Status &amp; Biaya
+            Reset Semua Filter
           </button>
         </section>
       ) : (
@@ -149,7 +247,7 @@ export default function PelatihanPage() {
             return (
               <article
                 key={item.id}
-                className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                className="card-interactive bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md"
               >
                 <div className="flex flex-col gap-gutter-md">
                   <header className="flex items-center justify-between gap-gutter-sm">
@@ -184,7 +282,7 @@ export default function PelatihanPage() {
                       Pendaftaran: {item.registrationPeriod}
                     </p>
                     <p className="font-body text-body-sm text-light-outline">
-                      Terakhir diverifikasi: {item.verifiedAt} • Durasi: {item.duration}
+                      Tingkat: {item.difficulty} • Durasi: {item.duration} • Verifikasi: {item.verifiedAt}
                     </p>
                   </div>
 

@@ -22,7 +22,9 @@ export type AssessmentCategoryId =
   | 'digital'
   | 'technical'
   | 'communication'
-  | 'analytical';
+  | 'analytical'
+  | 'leadership'
+  | 'entrepreneurship';
 
 export interface UserSkill {
   id: string;
@@ -95,7 +97,7 @@ export interface AssessmentCategory {
   subtitle: string;
   durationMinutes: number;
   questionCountDisplay: number;
-  iconName: 'devices' | 'wrench' | 'message' | 'chart';
+  iconName: 'devices' | 'wrench' | 'message' | 'chart' | 'users' | 'briefcase';
 }
 
 export interface SkillBreakdown {

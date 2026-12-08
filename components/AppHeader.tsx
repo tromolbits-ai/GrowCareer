@@ -44,14 +44,14 @@ export function AppHeader({ title, activeNav }: AppHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <header className="sticky top-0 z-30 bg-light-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant/80 shadow-[0_2px_12px_-4px_rgba(11,28,48,0.06)]">
         <div className="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
           {/* Left: Brand & Current Page Title */}
           <div className="flex items-center gap-gutter-md min-w-0">
             <Link
               href="/"
               aria-label="Halaman Selamat Datang GrowCareer"
-              className="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"
+              className="w-10 h-10 rounded-md bg-gradient-to-br from-light-primary to-match-teal text-light-on-primary flex items-center justify-center shrink-0 shadow-sm"
             >
               <GraduationCap className="w-5 h-5" aria-hidden="true" />
             </Link>
@@ -93,8 +93,8 @@ export function AppHeader({ title, activeNav }: AppHeaderProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-gutter-md py-1.5 rounded-md font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ${isActive
-                      ? 'bg-light-primary text-light-on-primary'
+                  className={`px-gutter-md py-1.5 rounded-md font-label text-label-sm whitespace-nowrap transition-all duration-state-change ${isActive
+                      ? 'bg-light-primary text-light-on-primary shadow-sm'
                       : 'text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-lowest'
                     }`}
                 >

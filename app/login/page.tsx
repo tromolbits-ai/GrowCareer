@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -12,6 +13,7 @@ import {
   Lock,
   Search,
   Shield,
+  Sparkles,
   User,
   X,
 } from 'lucide-react';
@@ -62,9 +64,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-light-surface">
+    <div className="min-h-dvh flex flex-col bg-light-surface bg-ambient-mesh">
       {/* Top Bar Back to Selamat Datang */}
-      <header className="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <header className="sticky top-0 z-20 border-b border-light-outline-variant/80 bg-light-surface-container-lowest/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
           <Link
             href="/"
@@ -75,7 +77,7 @@ export default function LoginPage() {
           </Link>
           <Link
             href="/registrasi"
-            className="font-label text-label-md text-light-primary hover:underline"
+            className="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-primary hover:bg-light-primary-container transition-colors"
           >
             Buat Akun Baru
           </Link>
@@ -86,10 +88,19 @@ export default function LoginPage() {
       <main className="flex-1 flex items-center justify-center px-gutter-lg md:px-gutter-xl py-gutter-xl">
         <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
           {/* Left Landscape Brand Panel */}
-          <section className="lg:col-span-6 bg-light-primary text-light-on-primary rounded-xl p-gutter-xl md:p-section flex flex-col justify-between gap-gutter-xl">
-            <div className="flex flex-col gap-gutter-lg">
+          <section className="relative overflow-hidden lg:col-span-6 bg-gradient-to-br from-light-primary via-light-on-primary-container to-match-teal text-light-on-primary rounded-xl p-gutter-xl md:p-section flex flex-col justify-between gap-gutter-xl shadow-[0_20px_50px_-15px_rgba(23,54,93,0.3)]">
+            <div
+              className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-light-surface-container-lowest/10 blur-2xl pointer-events-none"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-match-teal/20 blur-2xl pointer-events-none"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 flex flex-col gap-gutter-lg">
               <div className="flex items-center gap-gutter-md">
-                <div className="w-12 h-12 rounded-lg bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0 shadow-sm">
                   <GraduationCap className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
@@ -119,9 +130,12 @@ export default function LoginPage() {
                   'Kurasi pelatihan BBPVP/BLK, Kominfo DTS, & Kartu Prakerja',
                   'Data pribadi terlindungi sesuai UU PDP No. 27 Tahun 2022',
                 ].map((point) => (
-                  <li key={point} className="flex items-start gap-gutter-sm">
+                  <li
+                    key={point}
+                    className="flex items-start gap-gutter-sm rounded-lg bg-light-surface-container-lowest/10 border border-light-on-primary/10 px-gutter-md py-gutter-sm backdrop-blur-sm"
+                  >
                     <CheckCircle2
-                      className="w-4 h-4 text-light-secondary-container shrink-0 mt-1"
+                      className="w-4 h-4 text-light-secondary-container shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span className="font-body text-body-sm text-light-inverse-on-surface">
@@ -132,7 +146,7 @@ export default function LoginPage() {
               </ul>
             </div>
 
-            <div className="pt-gutter-md border-t border-light-on-primary/20 flex items-center justify-between text-body-sm text-light-inverse-primary">
+            <div className="relative z-10 pt-gutter-md border-t border-light-on-primary/20 flex items-center justify-between text-body-sm text-light-inverse-primary">
               <span>© 2026 GrowCareer Indonesia</span>
               <span>Karirhub • Disnaker • BPS</span>
             </div>
@@ -140,14 +154,20 @@ export default function LoginPage() {
 
           {/* Right Landscape Login Form Card */}
           <section className="lg:col-span-6 flex flex-col justify-center gap-gutter-md">
-            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
-              <div className="flex flex-col gap-gutter-xs">
-                <h2 className="font-headline text-headline-md-mobile text-light-on-surface">
-                  Masuk ke Akun
-                </h2>
-                <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Lanjutkan pencarian lowongan dan cek kecocokan skill kamu.
-                </p>
+            <div className="bg-light-surface-container-lowest/95 backdrop-blur border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_20px_50px_-15px_rgba(23,54,93,0.14)]">
+              <div className="flex items-start justify-between gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="inline-flex items-center gap-1 self-start font-label text-label-sm bg-light-primary-container text-light-primary px-gutter-sm py-0.5 rounded-full">
+                    <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                    Akses Pencari Kerja
+                  </span>
+                  <h2 className="font-headline text-headline-md-mobile text-light-on-surface mt-1">
+                    Masuk ke Akun
+                  </h2>
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    Lanjutkan pencarian lowongan dan cek kecocokan skill kamu.
+                  </p>
+                </div>
               </div>
 
               {errorMsg && (
@@ -228,9 +248,10 @@ export default function LoginPage() {
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                  className="btn-gradient-primary w-full inline-flex items-center justify-center gap-gutter-sm text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
                 >
                   <span>Masuk</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </form>
 
@@ -258,7 +279,7 @@ export default function LoginPage() {
             </div>
 
             {/* Guest Browse Option */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+            <div className="card-interactive flex flex-col sm:flex-row items-center justify-between gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md">
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 Ingin melihat lowongan dulu tanpa membuat akun?
               </p>
@@ -278,7 +299,7 @@ export default function LoginPage() {
       {/* Modal Lupa Password */}
       {forgotOpen && (
         <div
-          className="fixed inset-0 z-50 bg-light-scrim/40 flex items-center justify-center p-gutter-lg"
+          className="fixed inset-0 z-50 bg-light-scrim/45 backdrop-blur-sm flex items-center justify-center p-gutter-lg"
           role="dialog"
           aria-modal="true"
           aria-labelledby="forgot-title"
